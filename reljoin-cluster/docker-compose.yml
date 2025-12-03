@@ -1,0 +1,54 @@
+version: '3.8'
+
+services:
+
+  pg-node1:
+    image: postgres:14
+    container_name: reljoin-pg-node1
+    environment:
+      POSTGRES_USER: pguser
+      POSTGRES_PASSWORD: pgpass
+      POSTGRES_DB: reljoin
+    ports:
+      - "5542:5432"
+    networks:
+      - reljoin-net
+
+  pg-node2:
+    image: postgres:14
+    container_name: reljoin-pg-node2
+    environment:
+      POSTGRES_USER: pguser
+      POSTGRES_PASSWORD: pgpass
+      POSTGRES_DB: reljoin
+    ports:
+      - "5543:5432"
+    networks:
+      - reljoin-net
+
+  pg-node3:
+    image: postgres:14
+    container_name: reljoin-pg-node3
+    environment:
+      POSTGRES_USER: pguser
+      POSTGRES_PASSWORD: pgpass
+      POSTGRES_DB: reljoin
+    ports:
+      - "5544:5432"
+    networks:
+      - reljoin-net
+
+  pg-node4:
+    image: postgres:14
+    container_name: reljoin-pg-node4
+    environment:
+      POSTGRES_USER: pguser
+      POSTGRES_PASSWORD: pgpass
+      POSTGRES_DB: reljoin
+    ports:
+      - "5545:5432"
+    networks:
+      - reljoin-net
+
+networks:
+  reljoin-net:

@@ -1,0 +1,44 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+# RelJoin Cost Model Configuration
+reljoin:
+  cost:
+    partitions: 4                    # p - Number of partitions for shuffle
+    network-weight: 1.0              # w - Relative weight of network cost vs computing cost
+    broadcast-threshold: 7.0         # k₀ - Manual override for broadcast threshold
+
+# Orders node (node1)
+orders:
+  datasource:
+    url: jdbc:postgresql://localhost:5542/reljoin?currentSchema=orders_node&searchPath=orders_node,public
+    username: pguser
+    password: pgpass
+    driver-class-name: org.postgresql.Driver
+
+# Inventory node (node2)
+inventory:
+  datasource:
+    url: jdbc:postgresql://localhost:5543/reljoin?currentSchema=inventory_node&searchPath=inventory_node,public
+    username: pguser
+    password: pgpass
+    driver-class-name: org.postgresql.Driver
+
+# Transactions node (node3)
+transactions:
+  datasource:
+    url: jdbc:postgresql://localhost:5544/reljoin?currentSchema=transactions_node&searchPath=transactions_node,public
+    username: pguser
+    password: pgpass
+    driver-class-name: org.postgresql.Driver
+
+# Delivery node (node4)
+delivery:
+  datasource:
+    url: jdbc:postgresql://localhost:5545/reljoin?currentSchema=delivery_node&searchPath=delivery_node,public
+    username: pguser
+    password: pgpass
+    driver-class-name: org.postgresql.Driver
